@@ -80,7 +80,7 @@ const PRODUCT_URL: Record<string, string> = {
 	inte: 'https://access.merbal.lat/#modulos',
 	anuve: 'https://anuve.merbal.lat/',
 	consola: `${SITE}/#sol-consola`,
-	guard: `${SITE}/#sol-guard`,
+	rondil: `${SITE}/rondil/`,
 };
 
 export function pageSeo(pathname: string): PageSeo {
@@ -256,7 +256,6 @@ function faqNode(): JsonLdNode {
 
 function productName(id: string, title: string): string {
 	if (id === 'anuve') return 'Anuvé';
-	if (id === 'guard') return 'Guardias';
 	return title;
 }
 

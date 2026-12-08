@@ -28,9 +28,9 @@ MERBAL Technologies es una empresa mexicana. Desarrolla software propio y a la m
 
 - [Consola empresarial](https://merbal.lat/#sol-consola): Cotizaciones y bitácora, en el tablero de la operación. Reúne el día, el paso de la lista de cotizaciones a una nueva y la constancia de lo que se hizo. Informes: https://merbal.lat/?solucion=consola-empresarial#contacto
 
-## Guardias
+## Rondil
 
-- [Guardias](https://merbal.lat/#sol-guard): Módulo que se contrata solo o como extra de la Consola. Rondil es su aplicación móvil: el guardia recorre los puntos de la ronda y va marcando cada punto en el celular. Informes: https://merbal.lat/?solucion=guardias#contacto
+- [Rondil](https://merbal.lat/rondil/): Guardias en sitio, con turnos, rondines y novedades en un solo lugar. El guardia trabaja desde la app; tu equipo ve la operación en la consola. También en https://merbal.lat/#sol-rondil. Aviso de privacidad de la app: https://merbal.lat/rondil/privacidad/. Eliminar cuenta: https://merbal.lat/rondil/eliminar-cuenta/
 
 ## Contacto
 

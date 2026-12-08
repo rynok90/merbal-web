@@ -3,6 +3,8 @@ import DistributedBrands from './DistributedBrands.astro';
 import Faq from './Faq.astro';
 import IxBlock from './IxBlock.astro';
 import ScreenCarousel from './ScreenCarousel.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
 import { CONTACT_FUNCTION_PATH } from '../../lib/contact-config';
 import {
 	CONTACT_OPTIONS,
@@ -20,50 +22,7 @@ const indexed = SOLUTIONS.map((sol, index) => ({
 }));
 ---
 
-<a class="skip" href="#contenido">Saltar al contenido</a>
-
-<header class="site-header">
-	<div class="wrap">
-		<a class="brand" href="#inicio">
-			<span class="brand-mark"><img src="/images/logo-mark.png" width="26" height="23" alt="" decoding="async" loading="eager"></span>
-			MERBAL
-		</a>
-		<nav class="nav" id="nav">
-			<div class="nav-item has-dd" id="nav-productos">
-				<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="menu-productos" aria-haspopup="true">Productos</button>
-				<div class="nav-dd glass" id="menu-productos">
-					<div class="dd-fam">
-						<p class="dd-fam-t">Plataformas propias</p>
-						<p class="dd-sub">Ecosistema Paperless</p>
-						<a href="#sol-access">Access</a>
-						<a href="#sol-obras">Obras</a>
-						<a href="#sol-safe">Safe Access</a>
-						<a href="#sol-ruta">Ruta</a>
-						<a href="#sol-inte">Integridad</a>
-						<p class="dd-sub">Anuvé</p>
-						<a href="#sol-anuve">Anuvé</a>
-						<p class="dd-sub">Consola empresarial</p>
-						<a href="#sol-consola">Consola empresarial</a>
-						<a href="#sol-guard">Guardias (módulo, también extra de la Consola)</a>
-					</div>
-					<div class="dd-fam">
-						<p class="dd-fam-t"><a href="#medida">Software a la medida</a></p>
-					</div>
-					<div class="dd-fam">
-						<p class="dd-fam-t">Seguridad y red</p>
-						<a href="#seguridad">Seguridad electrónica</a>
-						<a href="#red">Infraestructura de red</a>
-					</div>
-				</div>
-			</div>
-			<a href="#nosotros">Nosotros</a>
-			<a href="#contacto">Contacto</a>
-			<a class="nav-cta mobile-show mag" href="/#contacto">Pedir demo</a>
-		</nav>
-		<a class="nav-cta mag" href="/#contacto">Pedir demo</a>
-		<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
-	</div>
-</header>
+<SiteHeader />
 
 <main id="contenido">
 	<section class="hero wrap" id="inicio">
@@ -84,7 +43,7 @@ const indexed = SOLUTIONS.map((sol, index) => ({
 		<div class="wrap">
 			<div class="story-head block-head in-up">
 				<h2 class="block-title">Plataformas propias</h2>
-				<p class="lede">Primero el ecosistema Paperless, con sus cinco módulos juntos. Después Anuvé. Luego la Consola empresarial y, aparte, Guardias: un módulo que se contrata solo o como extra, con Rondil en el celular.</p>
+				<p class="lede">Primero el ecosistema Paperless, con sus cinco módulos juntos. Después Anuvé. Luego la Consola empresarial y Rondil, para la operación de guardias en sitio, con su app en el celular.</p>
 			</div>
 
 			<div class="story-grid">
@@ -283,12 +242,4 @@ const indexed = SOLUTIONS.map((sol, index) => ({
 	</section>
 </main>
 
-<footer class="site-footer">
-	<div class="wrap">
-		<span class="brand">
-			<span class="brand-mark"><img src="/images/logo-mark.png" width="22" height="19" alt="" decoding="async" loading="eager"></span>
-			MERBAL Technologies · merbal.lat
-		</span>
-		<span>© 2026 · <a href="/privacidad/">Aviso de privacidad</a></span>
-	</div>
-</footer>
+<SiteFooter />

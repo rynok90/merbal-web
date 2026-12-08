@@ -13,7 +13,7 @@ export const FAQS: FaqItem[] = [
 	{
 		question: '¿Qué plataformas propias tiene MERBAL?',
 		answer:
-			'Primero el ecosistema Paperless, con sus cinco módulos juntos: Access, Obras, Safe Access, Ruta e Integridad. Después Anuvé. Luego la Consola empresarial y, aparte, Guardias: un módulo que se contrata solo o como extra, con Rondil en el celular.',
+			'Primero el ecosistema Paperless, con sus cinco módulos juntos: Access, Obras, Safe Access, Ruta e Integridad. Después Anuvé. Luego la Consola empresarial y Rondil, para la operación de guardias en sitio, con su app en el celular.',
 	},
 	{
 		question: '¿Qué es Access y para quién es?',
@@ -26,9 +26,9 @@ export const FAQS: FaqItem[] = [
 			'Anuvé es la agenda, la silla, la tienda y los estilos, para salones y barberías. La agenda del día, la ficha de quien se atiende y la tienda viven en la misma casa.',
 	},
 	{
-		question: '¿Qué es Guardias y qué es la Consola empresarial?',
+		question: '¿Qué es Rondil y qué es la Consola empresarial?',
 		answer:
-			'Guardias es un módulo que se contrata solo o como extra de la Consola. Rondil es su aplicación móvil: el guardia recorre los puntos de la ronda y va marcando cada punto en el celular. La Consola empresarial reúne cotizaciones y bitácora en el tablero de la operación.',
+			'Rondil es la operación de guardias en sitio: turnos, rondines y novedades en un solo lugar. El guardia trabaja desde la app; tu equipo ve la operación en la consola. La Consola empresarial reúne cotizaciones y bitácora en el tablero de la operación.',
 	},
 	{
 		question: '¿Qué hace MERBAL si la operación no cabe en una plataforma?',
