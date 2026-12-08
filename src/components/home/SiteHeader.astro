@@ -1,0 +1,53 @@
+---
+interface Props {
+	/** '' en la home (anclas locales); '/' en páginas internas. */
+	base?: '' | '/';
+}
+const { base = '' } = Astro.props;
+const home = base ? '/' : '#inicio';
+---
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" href={home}>
+			<span class="brand-mark"><img src="/images/logo-mark.png" width="26" height="23" alt="" decoding="async" loading="eager"></span>
+			MERBAL
+		</a>
+		<nav class="nav" id="nav">
+			<div class="nav-item has-dd" id="nav-productos">
+				<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="menu-productos" aria-haspopup="true">Productos</button>
+				<div class="nav-dd glass" id="menu-productos">
+					<div class="dd-fam">
+						<p class="dd-fam-t">Plataformas propias</p>
+						<p class="dd-sub">Ecosistema Paperless</p>
+						<a href={`${base}#sol-access`}>Access</a>
+						<a href={`${base}#sol-obras`}>Obras</a>
+						<a href={`${base}#sol-safe`}>Safe Access</a>
+						<a href={`${base}#sol-ruta`}>Ruta</a>
+						<a href={`${base}#sol-inte`}>Integridad</a>
+						<p class="dd-sub">Anuvé</p>
+						<a href={`${base}#sol-anuve`}>Anuvé</a>
+						<p class="dd-sub">Consola empresarial</p>
+						<a href={`${base}#sol-consola`}>Consola empresarial</a>
+						<a href="/rondil/">Rondil</a>
+					</div>
+					<div class="dd-fam">
+						<p class="dd-fam-t"><a href={`${base}#medida`}>Software a la medida</a></p>
+					</div>
+					<div class="dd-fam">
+						<p class="dd-fam-t">Seguridad y red</p>
+						<a href={`${base}#seguridad`}>Seguridad electrónica</a>
+						<a href={`${base}#red`}>Infraestructura de red</a>
+					</div>
+				</div>
+			</div>
+			<a href={`${base}#nosotros`}>Nosotros</a>
+			<a href={`${base}#contacto`}>Contacto</a>
+			<a class="nav-cta mobile-show mag" href="/#contacto">Pedir demo</a>
+		</nav>
+		<a class="nav-cta mag" href="/#contacto">Pedir demo</a>
+		<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
+	</div>
+</header>

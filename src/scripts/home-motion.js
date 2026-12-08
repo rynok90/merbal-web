@@ -60,7 +60,9 @@
       solutionSelect.value = value;
       if (divisionSelect && option.dataset.division) divisionSelect.value = option.dataset.division;
     };
-    applySolution(new URLSearchParams(location.search).get("solucion") || "");
+    const requestedSolution = new URLSearchParams(location.search).get("solucion") || "";
+    // Enlaces viejos a ?solucion=guardias pasan a Rondil.
+    applySolution(requestedSolution === "guardias" ? "rondil" : requestedSolution);
     if (solutionSelect) {
       solutionSelect.addEventListener("change", () => {
         const option = solutionSelect.selectedOptions[0];
@@ -204,7 +206,7 @@
     indexLinks.forEach((a) => a.classList.toggle("is-on", a.dataset.target === id));
   }
 
-  const forceDone = ["full", "hero", "access", "anuve", "consola", "guard", "seguridad", "access-final", "menu"].includes(shot);
+  const forceDone = ["full", "hero", "access", "anuve", "consola", "rondil", "seguridad", "access-final", "menu"].includes(shot);
   const forceMid = shot === "access-mid";
 
   if (forceMid) {
@@ -284,9 +286,9 @@
     const el = document.getElementById("sol-consola");
     if (el) el.scrollIntoView({ block: "center" });
   }
-  if (shot === "guard") {
-    setActive("guard");
-    const el = document.getElementById("sol-guard");
+  if (shot === "rondil") {
+    setActive("rondil");
+    const el = document.getElementById("sol-rondil");
     if (el) el.scrollIntoView({ block: "center" });
   }
   if (shot === "menu") {

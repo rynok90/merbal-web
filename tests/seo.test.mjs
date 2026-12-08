@@ -55,7 +55,7 @@ test('structured data names MERBAL, its software and services, and the visible F
 	assert.match(graph, /"@type":"SoftwareApplication"/);
 	assert.match(graph, /"@type":"Service"/);
 	assert.match(graph, /Ecosistema Paperless/);
-	for (const name of ['Access', 'Obras', 'Safe Access', 'Ruta', 'Integridad', 'Anuvé', 'Consola empresarial', 'Guardias']) {
+	for (const name of ['Access', 'Obras', 'Safe Access', 'Ruta', 'Integridad', 'Anuvé', 'Consola empresarial', 'Rondil']) {
 		assert.match(graph, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 	}
 	assert.equal(FAQS.length >= 5 && FAQS.length <= 8, true);
@@ -86,7 +86,8 @@ test('llms.txt describes MERBAL and each own brand with a URL already on the sit
 	assert.match(llms, /https:\/\/access\.merbal\.lat\/#modulos/);
 	assert.match(llms, /https:\/\/anuve\.merbal\.lat\//);
 	assert.match(llms, /#sol-consola/);
-	assert.match(llms, /#sol-guard/);
+	assert.match(llms, /https:\/\/merbal\.lat\/rondil\//);
+	assert.doesNotMatch(llms, /## Guardias/);
 	assert.match(llms, /soporte@merbal\.lat/);
 	assert.match(llms, new RegExp(OG_IMAGE_PATH.replace('/', '\\/') + '|merbal\\.lat'));
 	assert.doesNotMatch(llms, /SecureFlow|WhatsApp|Arco Care|ActivoObra/);

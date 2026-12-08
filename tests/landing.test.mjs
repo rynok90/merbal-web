@@ -71,7 +71,9 @@ test('home follows the approved three-block mock', () => {
 	const motion = read('src/scripts/home-motion.js');
 	const brands = read('src/lib/distributed-brands.ts');
 	const brandsView = read('src/components/home/DistributedBrands.astro');
-	const surface = home + page + data + carousel + layout + motion + brands + brandsView;
+	const header = read('src/components/home/SiteHeader.astro');
+	const footer = read('src/components/home/SiteFooter.astro');
+	const surface = home + page + header + footer + data + carousel + layout + motion + brands + brandsView;
 
 	assert.match(home, /<HomeLayout/);
 	assert.match(home, /<HomePage/);
@@ -88,16 +90,17 @@ test('home follows the approved three-block mock', () => {
 	assert.match(data, /https:\/\/access\.merbal\.lat\/#modulos/);
 	assert.match(data, /https:\/\/anuve\.merbal\.lat\//);
 	assert.match(data, /solucion=consola-empresarial/);
-	assert.match(data, /solucion=guardias/);
+	assert.match(data, /href: '\/rondil\/'/);
 	assert.match(data, /Pedir informes/);
 	assert.match(page, /Plataformas propias/);
 	assert.match(page, /Software a la medida/);
 	assert.match(page, /Seguridad y red/);
 	assert.match(page, /sol-\$\{sol\.id\}/);
-	for (const id of ['access', 'obras', 'safe', 'ruta', 'inte', 'anuve', 'consola', 'guard']) {
+	for (const id of ['access', 'obras', 'safe', 'ruta', 'inte', 'anuve', 'consola', 'rondil']) {
 		assert.match(data, new RegExp(`id: '${id}'`));
 	}
-	assert.match(data, /Guardias \(módulo, también extra de la Consola\)/);
+	assert.doesNotMatch(data, /Guardias \(módulo/);
+	assert.match(data, /indexLabel: 'Rondil'/);
 	assert.match(page, /anuve-lockup-vino\.png/);
 	assert.match(data, /anuve-agenda-local\.webp/);
 	assert.match(data, /anuve-tienda-clienta-390\.webp/);
@@ -113,7 +116,7 @@ test('home follows the approved three-block mock', () => {
 	assert.match(page, /auto=\{3800\}/);
 	assert.match(read('src/styles/home/feedback.css'), /site-header\.is-dark \.nav-dd a/);
 	assert.match(page, /NDA_NOTE/);
-	assert.match(page, /\/images\/logo-mark\.png/);
+	assert.match(surface, /\/images\/logo-mark\.png/);
 	assert.match(carousel, /data-reel/);
 	assert.match(motion, /\[data-reel\]/);
 	assert.match(read('src/styles/home/styles.css'), /prefers-reduced-motion/);
