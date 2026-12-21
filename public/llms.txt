@@ -30,7 +30,7 @@ MERBAL Technologies es una empresa mexicana. Desarrolla software propio y a la m
 
 ## Rondil
 
-- [Rondil](https://merbal.lat/rondil/): Guardias en sitio, con turnos, rondines y novedades en un solo lugar. El guardia trabaja desde la app; tu equipo ve la operación en la consola. También en https://merbal.lat/#sol-rondil. Aviso de privacidad de la app: https://merbal.lat/rondil/privacidad/. Eliminar cuenta: https://merbal.lat/rondil/eliminar-cuenta/
+- [Rondil](https://merbal.lat/rondil/): Control operativo para empresas de seguridad privada: turnos, asistencia, consignas por posición, inventario y reportes al cliente en una sola plataforma. El guardia trabaja desde la app; tu equipo ve la operación en la consola. También en https://merbal.lat/#sol-rondil. Aviso de privacidad de la app: https://merbal.lat/rondil/privacidad/. Eliminar cuenta: https://merbal.lat/rondil/eliminar-cuenta/
 
 ## Contacto
 
