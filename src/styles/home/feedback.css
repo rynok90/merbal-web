@@ -209,6 +209,23 @@
 	height: auto;
 }
 
+.reel-fit .reel-view {
+	--reel-max-h: min(72vh, 640px);
+	aspect-ratio: var(--reel-w, 16) / var(--reel-h, 10);
+	width: min(100%, calc(var(--reel-max-h) * var(--reel-w, 16) / var(--reel-h, 10)));
+	height: auto;
+	min-height: 0;
+	max-height: none;
+	margin-inline: auto;
+}
+
+.stage .reel-fit .reel-view {
+	--reel-max-h: calc(100vh - var(--header-h) - 120px);
+	aspect-ratio: var(--reel-w, 16) / var(--reel-h, 10);
+	width: min(100%, calc(var(--reel-max-h) * var(--reel-w, 16) / var(--reel-h, 10)));
+	max-height: none;
+}
+
 .stage .reel-slide .device-tablet,
 .device-mobile .reel-slide .device-tablet {
 	width: min(100%, 920px);
@@ -420,6 +437,13 @@
 		aspect-ratio: auto;
 		height: 480px;
 		min-height: 480px;
+	}
+	.device-mobile .reel-fit .reel-view {
+		--reel-max-h: min(78vh, 680px);
+		aspect-ratio: var(--reel-w, 16) / var(--reel-h, 10);
+		width: min(100%, calc(var(--reel-max-h) * var(--reel-w, 16) / var(--reel-h, 10)));
+		height: auto;
+		min-height: 0;
 	}
 }
 

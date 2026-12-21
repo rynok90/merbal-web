@@ -18,6 +18,8 @@ export type ReelSlide = {
 	pair?: ReelImage[];
 };
 
+export type SolutionPoint = string | { lead: string; text: string };
+
 export type Solution = {
 	id: string;
 	group: string;
@@ -25,7 +27,7 @@ export type Solution = {
 	kicker: string;
 	title: string;
 	phrase: string;
-	points: string[];
+	points: SolutionPoint[];
 	logo?: boolean;
 	cta: { label: string; href: string };
 	slides: ReelSlide[];
@@ -259,16 +261,26 @@ export const SOLUTIONS: Solution[] = [
 		kicker: 'Consola empresarial',
 		title: 'Rondil',
 		phrase:
-			'Guardias en sitio, con turnos, rondines y novedades en un solo lugar. El guardia trabaja desde la app; tu equipo ve la operación en la consola.',
+			'Control operativo para empresas de seguridad privada: turnos, asistencia, consignas, inventario y reportes al cliente en una sola plataforma.',
 		points: [
-			'El guardia recorre los puntos de la ronda.',
-			'En el celular, Rondil va marcando cada punto.',
+			{
+				lead: 'Turnos y asistencia real.',
+				text: 'QR de entrada y salida, cobertura por esquema, horas normales y extras, y alertas.',
+			},
+			{
+				lead: 'Consignas e inventario sin pérdidas.',
+				text: 'Consignas por posición con checklist y foto en vivo; control de uniformes, radios y equipo por guardia o servicio.',
+			},
+			{
+				lead: 'Reportes listos para tu cliente.',
+				text: 'PDFs ejecutivos con logo del cliente, cadena diaria de integridad y expediente digital.',
+			},
 		],
 		cta: { label: 'Conocer Rondil', href: '/rondil/' },
 		slides: [
-			shot('Rondil · Rondines', '/home/capturas/guardias-ronda.webp', 1600, 1000, 'ink'),
-			shot('Rondil · Asistencia', '/home/capturas/guardias-asistencia.webp', 1600, 1000, 'ink'),
-			shot('Rondil · Bitácora', '/home/capturas/guardias-bitacora.webp', 1600, 1000, 'ink'),
+			shot('Rondil · Turnos y consignas', '/home/capturas/rondil-consola-turnos-consignas.png', 2880, 1800, 'ink'),
+			shot('Rondil · Reporte ejecutivo', '/home/capturas/rondil-reporte-ejecutivo-pdf.png', 1632, 2112, 'bone'),
+			shot('Rondil · App del guardia', '/home/capturas/rondil-app-guardia-consignas.png', 780, 1688, 'bone'),
 		],
 	},
 ];

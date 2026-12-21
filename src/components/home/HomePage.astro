@@ -73,13 +73,21 @@ const indexed = SOLUTIONS.map((sol, index) => ({
 									<p class="phrase">{sol.phrase}</p>
 									<ul>
 										{sol.points.map((point) => (
-											<li>{point}</li>
+											<li>
+												{typeof point === 'string' ? (
+													point
+												) : (
+													<>
+														<strong>{point.lead}</strong> {point.text}
+													</>
+												)}
+											</li>
 										))}
 									</ul>
 									<a class="btn btn-primary mag sol-cta" href={sol.cta.href}>{sol.cta.label}</a>
 								</div>
 								<div class="device-mobile">
-									<ScreenCarousel slides={sol.slides} label={sol.title} />
+									<ScreenCarousel slides={sol.slides} label={sol.title} fit={sol.id === 'rondil' ? 'native' : 'frame'} />
 								</div>
 							</article>
 						))
@@ -91,7 +99,7 @@ const indexed = SOLUTIONS.map((sol, index) => ({
 						{
 							SOLUTIONS.map((sol, index) => (
 								<div class:list={['stage-panel', { 'is-on': index === 0 }]} data-id={sol.id}>
-									<ScreenCarousel slides={sol.slides} label={sol.title} />
+									<ScreenCarousel slides={sol.slides} label={sol.title} fit={sol.id === 'rondil' ? 'native' : 'frame'} />
 								</div>
 							))
 						}

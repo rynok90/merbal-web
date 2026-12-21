@@ -11,28 +11,36 @@ interface Props {
 	label: string;
 	mode?: 'story' | 'hero';
 	auto?: number;
+	fit?: 'frame' | 'native';
 }
 
-const { slides, label, mode = 'story', auto = 3800 } = Astro.props;
+const { slides, label, mode = 'story', auto = 3800, fit = 'frame' } = Astro.props;
 const many = slides.length > 1;
 const first = slides[0];
+const nativeFit = fit === 'native' && first?.width && first?.height;
 ---
 
 <div
-	class:list={['reel', mode === 'hero' ? 'reel-hero' : 'reel-story']}
+	class:list={['reel', mode === 'hero' ? 'reel-hero' : 'reel-story', { 'reel-fit': fit === 'native' }]}
 	data-reel
 	data-auto={auto}
 	role="region"
 	aria-roledescription="carrusel"
 	aria-label={label}
 >
-	<div class="reel-view" data-tone={first?.tone || 'bone'}>
+	<div
+		class="reel-view"
+		data-tone={first?.tone || 'bone'}
+		style={nativeFit ? `--reel-w:${first.width};--reel-h:${first.height}` : undefined}
+	>
 		{
 			slides.map((slide, index) => (
 				<div
 					class:list={['reel-slide', { 'is-on': index === 0 }]}
 					data-cap={slide.cap}
 					data-tone={slide.tone || 'bone'}
+					data-w={slide.width}
+					data-h={slide.height}
 					aria-hidden={index === 0 ? 'false' : 'true'}
 				>
 					{slide.variant === 'caseta' && (

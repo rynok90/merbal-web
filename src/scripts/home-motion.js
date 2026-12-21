@@ -389,6 +389,16 @@
       let timer = 0;
       const autoMs = Number(reel.dataset.auto) || 3800;
       const canAuto = !reduced && !shot;
+      const fitNative = reel.classList.contains("reel-fit");
+      const syncFit = (slide) => {
+        if (!fitNative || !view || !slide) return;
+        const w = Number(slide.dataset.w);
+        const h = Number(slide.dataset.h);
+        if (w > 0 && h > 0) {
+          view.style.setProperty("--reel-w", String(w));
+          view.style.setProperty("--reel-h", String(h));
+        }
+      };
       const show = (next) => {
         index = (next + slides.length) % slides.length;
         slides.forEach((slide, i) => {
@@ -405,7 +415,9 @@
         const slide = slides[index];
         if (cap) cap.textContent = slide.dataset.cap || "";
         if (view && slide.dataset.tone) view.dataset.tone = slide.dataset.tone;
+        syncFit(slide);
       };
+      syncFit(slides[index]);
       const stop = () => {
         if (timer) window.clearInterval(timer);
         timer = 0;

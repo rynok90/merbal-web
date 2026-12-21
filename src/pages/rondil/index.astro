@@ -7,43 +7,107 @@ import '../../styles/home/rondil.css';
 
 const rondil = SOLUTIONS.find((s) => s.id === 'rondil');
 const slides = rondil ? rondil.slides : [];
+const resumenPdf = '/rondil/Rondil-Resumen-Ejecutivo-Comercial.pdf';
+
+const dolores = [
+	{
+		n: '01',
+		t: 'Asistencia y turnos sin sorpresas',
+		items: [
+			'QR único de entrada y salida, separado de los recorridos de rondín.',
+			'Salida con motivo y pausa de comida registradas.',
+			'Patrones de turno con medias horas, medio turno y dobletes.',
+			'Horas reales contra horas programadas, por guardia y servicio.',
+		],
+	},
+	{
+		n: '02',
+		t: 'Consignas que sí se cumplen',
+		items: [
+			'Consignas por posición, por turno y fecha, o permanentes.',
+			'Checklist con foto en vivo desde la app.',
+			'Avance «X de Y» en cada posición.',
+			'Porcentaje de cumplimiento por servicio.',
+		],
+	},
+	{
+		n: '03',
+		t: 'Inventario y expediente digital',
+		items: [
+			'Controla cualquier artículo: asignado a un elemento o a un servicio.',
+			'Reparaciones, bajas y PDF ejecutivo de inventario.',
+			'Expediente con ficha, documentos e incidencias de bitácora.',
+			'Importación de personal desde Excel.',
+		],
+	},
+	{
+		n: '04',
+		t: 'Reportes ejecutivos y respaldos',
+		items: [
+			'PDFs limpios, sin selfies, con el logo de tu cliente.',
+			'Cadena diaria de integridad en PDF.',
+			'Respaldo ZIP completo o por baja.',
+		],
+	},
+];
 
 const pasos = [
 	{ n: '01', t: 'Administración y alta', p: 'MERBAL da de alta a tu empresa. El owner recibe una invitación por correo para poner su contraseña y entrar a la consola.' },
 	{ n: '02', t: 'Usuarios y cargos', p: 'Invita a tu equipo a la consola y define qué pantallas ve cada cargo: Administrador, Recursos Humanos, Dirección, Gerente o Sistemas.' },
 	{ n: '03', t: 'Personal', p: 'Da de alta a tus guardias y supervisores con el correo con el que entrarán a la app.' },
-	{ n: '04', t: 'Servicios', items: ['Sitio: dirección, mapa y radio de la zona.', 'Posiciones: los puestos que cubre cada servicio.', 'Rondines: puntos con QR o por geocerca, con PDF de QR para imprimir.', 'Consignas por puesto.'] },
+	{ n: '04', t: 'Servicios', items: ['Sitio: dirección, mapa y radio de la zona.', 'Posiciones: las posiciones que cubre cada servicio.', 'Rondines: puntos con QR o por geocerca, con PDF de QR para imprimir.', 'Consignas por posición.'] },
 	{ n: '05', t: 'Cobertura y turnos', p: 'Define qué pide cada servicio y quiénes lo cubren. El calendario de turnos muestra los días cubiertos y los huecos, por servicio o todos juntos.' },
-	{ n: '06', t: 'Operación diaria', p: 'El tablero del día muestra los puestos, los rondines y las novedades de la jornada.' },
+	{ n: '06', t: 'Operación diaria', p: 'El tablero del día muestra las posiciones, los rondines y las novedades de la jornada.' },
 ];
 const reportes = ['Asistencia y faltas', 'Cobertura y dobletes', 'Horas por guardia', 'Rondines y cumplimiento', 'Bitácora e incidencias'];
 ---
 
-<HomeLayout title="Rondil | MERBAL" description="Rondil: guardias en sitio, con turnos, rondines y novedades en un solo lugar.">
+<HomeLayout title="Rondil | MERBAL" description="Rondil: control operativo para empresas de seguridad privada, con turnos, consignas por posición, inventario y reportes.">
 	<RondilShell>
 		<main id="contenido">
 			<section class="rd-hero">
 				<div class="wrap story-grid">
 					<article class="sol-copy" data-id="rondil">
 						<div class="sol-text">
-							<p class="kicker mod-kicker">Consola empresarial</p>
-							<h1>Rondil</h1>
-							<p class="phrase">Guardias en sitio, con turnos, rondines y novedades en un solo lugar. El guardia trabaja desde la app; tu equipo ve la operación en la consola.</p>
+							<p class="kicker mod-kicker">Rondil · Consola empresarial</p>
+							<h1>Deja de operar tus servicios de seguridad por WhatsApp y Excel</h1>
+							<p class="phrase">Asistencia y turnos, consignas por posición, inventario y expediente, y reportes para tu cliente: todo en una sola plataforma, con la app del guardia y la consola de tu equipo.</p>
 							<div class="btn-row">
 								<a class="btn btn-primary mag" href="/#contacto">Pedir demo</a>
-								<a class="btn btn-ghost mag" href="https://rondil.merbal.lat">Entrar a la consola</a>
 							</div>
+							<p class="rd-pdf-link">
+								<a href={resumenPdf} download="Rondil-Resumen-Ejecutivo-Comercial.pdf">Descargar resumen ejecutivo (PDF)</a>
+							</p>
 						</div>
 						<div class="device-mobile">
-							<ScreenCarousel slides={slides} label="Rondil" />
+							<ScreenCarousel slides={slides} label="Rondil" fit="native" />
 						</div>
 					</article>
 					<div class="stage">
 						<div class="stage-frame">
 							<div class="stage-panel is-on" data-id="rondil">
-								<ScreenCarousel slides={slides} label="Rondil" />
+								<ScreenCarousel slides={slides} label="Rondil" fit="native" />
 							</div>
 						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="rd-sec">
+				<div class="wrap">
+					<div class="block-head">
+						<p class="kicker">Qué resuelve</p>
+						<h2 class="block-title">Cuatro dolores de la operación, resueltos.</h2>
+						<p class="lede">Lo que hoy se pierde entre llamadas, grupos de WhatsApp y hojas de cálculo.</p>
+					</div>
+					<div class="rd-pains">
+						{dolores.map((d) => (
+							<article class="rd-pain">
+								<span class="n">{d.n}</span>
+								<h3>{d.t}</h3>
+								<ul>{d.items.map((i) => <li>{i}</li>)}</ul>
+							</article>
+						))}
 					</div>
 				</div>
 			</section>
@@ -75,30 +139,48 @@ const reportes = ['Asistencia y faltas', 'Cobertura y dobletes', 'Horas por guar
 						<h2 class="block-title">Cada quien ve lo que le toca.</h2>
 						<p class="lede">El guardia usa solo la app. El supervisor usa la app y, si su cargo lo permite, también la consola web.</p>
 					</div>
-					<div class="rd-apps">
-						<article class="rd-app">
-							<div class="rd-app-top"><h3>App del guardia</h3><span class="rd-app-tabs">Hoy · Ruta · Novedad</span></div>
-							<p class="intro">Tres pestañas para el día de trabajo en el sitio.</p>
-							<ul>
-								<li>Inicia y cierra su turno; la entrada pide selfie y ubicación.</li>
-								<li>Marca los puntos del rondín escaneando el QR o al llegar a la zona del punto.</li>
-								<li>Registra novedades con foto.</li>
-								<li>Botón de pánico: se mantiene presionado para activarlo.</li>
-								<li>Sin señal, guarda los registros y los envía al reconectar.</li>
-							</ul>
-						</article>
-						<article class="rd-app">
-							<div class="rd-app-top"><h3>App del supervisor</h3><span class="rd-app-tabs">Operación · Rondines · Asistencia</span></div>
-							<p class="intro">Misma app, con las pantallas de supervisión.</p>
-							<ul>
-								<li>Ve quién está en su puesto y quién falta.</li>
-								<li>Sigue los rondines del día y las novedades.</li>
-								<li>Atiende los pánicos que llegan.</li>
-								<li>Confirma faltas, justifica o marca «en camino».</li>
-								<li>Revisa selfies y marcas sospechosas.</li>
-								<li>Autoriza los celulares nuevos de su personal.</li>
-							</ul>
-						</article>
+					<div class="rd-apps-layout">
+						<div class="rd-apps">
+							<article class="rd-app">
+								<div class="rd-app-top"><h3>App del guardia</h3><span class="rd-app-tabs">Hoy · Ruta · Consignas · Bitácora</span></div>
+								<p class="intro">Al abrir la app, entra directo a su servicio asignado.</p>
+								<ul>
+									<li>Entra directo a su servicio asignado y consulta las consignas por posición.</li>
+									<li>Ve la foto del operativo en solo lectura.</li>
+									<li>Inicia y cierra su turno con el QR del servicio; la entrada pide selfie y ubicación.</li>
+									<li>Cumple las consignas por posición con checklist y foto en vivo.</li>
+									<li>Marca los puntos del rondín escaneando el QR o al llegar a la zona del punto.</li>
+									<li>Registra novedades en bitácora con foto.</li>
+									<li>Botón de pánico: se mantiene presionado para activarlo.</li>
+									<li>Sin señal, guarda los registros con la hora exacta de captura y los envía al reconectar.</li>
+								</ul>
+							</article>
+							<article class="rd-app">
+								<div class="rd-app-top"><h3>App del supervisor</h3><span class="rd-app-tabs">Operación · Rondines · Asistencia</span></div>
+								<p class="intro">Misma app, con las pantallas de supervisión.</p>
+								<ul>
+									<li>Ve quién está en su posición y quién falta.</li>
+									<li>Sigue los rondines, las consignas del día y las novedades.</li>
+									<li>Atiende los pánicos que llegan.</li>
+									<li>Confirma faltas, justifica o marca «en camino».</li>
+									<li>Ve la foto del operativo en solo lectura.</li>
+									<li>Revisa selfies y marcas sospechosas.</li>
+									<li>Autoriza los celulares nuevos de su personal.</li>
+									<li>Sin señal, conserva la hora exacta de captura.</li>
+								</ul>
+							</article>
+						</div>
+						<figure class="rd-app-shot">
+							<img
+								src="/home/capturas/rondil-app-guardia-consignas.png"
+								alt="App del guardia: consignas por posición de su servicio asignado"
+								width="780"
+								height="1688"
+								loading="lazy"
+								decoding="async"
+							/>
+							<figcaption>App del guardia: consignas por posición de su servicio asignado.</figcaption>
+						</figure>
 					</div>
 					<p class="rd-priv-link">¿Cómo cuida la app tus datos? Lee el <a href="/rondil/privacidad/">aviso de privacidad de Rondil</a>.</p>
 				</div>
@@ -117,14 +199,42 @@ const reportes = ['Asistencia y faltas', 'Cobertura y dobletes', 'Horas por guar
 				</div>
 			</section>
 
+			<section class="rd-sec alt">
+				<div class="wrap">
+					<div class="rd-model">
+						<div class="rd-model-copy">
+							<p class="kicker">Modelo accesible</p>
+							<h2 class="block-title">Pensado para cualquier operación.</h2>
+							<p class="lede">Rondil se contrata por elemento, según el tamaño de tu operación. Si lo necesitas, activas el asistente opcional de IA en la consola, que se usa por interacciones. Un esquema sencillo, muy accesible para empresas de cualquier tamaño.</p>
+						</div>
+						<div class="rd-model-cards">
+							<article class="rd-model-card">
+								<p class="kicker">Rondil</p>
+								<h3>Por elemento</h3>
+								<p>Agregar o quitar elementos conforme crezca tu operación.</p>
+							</article>
+							<article class="rd-model-card">
+								<p class="kicker">Asistente IA · opcional en consola</p>
+								<h3>Por interacciones</h3>
+								<p>En la consola, solo si tu equipo lo quiere usar.</p>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
 			<section class="rd-cta">
 				<div class="wrap split">
 					<div>
 						<h2>¿Rondil es para tu operación?</h2>
 						<p class="lede">Un especialista responde. Sin catálogo de entrada.</p>
 					</div>
-					<div class="btn-row">
-						<a class="btn btn-primary mag" href="/#contacto">Pedir demo</a>
+					<div class="rd-cta-actions">
+						<div class="btn-row">
+							<a class="btn btn-primary mag" href="/#contacto">Pedir demo</a>
+							<a class="btn btn-ghost mag" href={resumenPdf} download="Rondil-Resumen-Ejecutivo-Comercial.pdf">Descargar resumen ejecutivo (PDF)</a>
+						</div>
+						<p class="rd-console-link"><a href="https://rondil.merbal.lat">Entrar a la consola</a></p>
 					</div>
 				</div>
 			</section>
