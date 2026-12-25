@@ -26,7 +26,9 @@ test('public/_headers ships the MERBAL security header set for /*', () => {
 	assert.match(headers, /Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains/);
 	assert.match(headers, /Content-Security-Policy:/);
 	assert.match(headers, /default-src 'self'/);
-	assert.match(headers, /script-src 'self' 'unsafe-inline'/);
+	assert.match(headers, /script-src 'self'/);
+	assert.doesNotMatch(headers, /script-src[^;\n]*'unsafe-inline'/);
+	assert.doesNotMatch(headers, /'unsafe-eval'/);
 	assert.match(headers, /style-src 'self' 'unsafe-inline'/);
 	assert.doesNotMatch(headers, /fonts\.googleapis\.com/);
 	assert.match(headers, /font-src 'self'/);
@@ -42,16 +44,21 @@ test('public/_headers ships the MERBAL security header set for /*', () => {
 test('headers live only in public/_headers; redirects keep /mantenimiento', () => {
 	const toml = read('netlify.toml');
 	assert.doesNotMatch(toml, /\[\[headers\]\]/);
+	assert.match(toml, /postbuild-csp\.mjs/);
 	const redirects = read('public/_redirects');
 	assert.match(redirects, /\/mantenimiento\s+\/mantenimiento\.html/);
 	assert.match(redirects, /\/software\s+\/plataformas\/\s+301/);
 });
 
-test('CSP script-src allows only the Astro inline-module exception', () => {
+test('CSP script-src no longer uses unsafe-inline; hashes are injected post-build', () => {
 	const headers = read('public/_headers');
 	const csp = headers.split('\n').find((line) => line.includes('Content-Security-Policy:'));
 	assert.ok(csp, 'missing CSP line');
-	assert.match(csp, /script-src 'self' 'unsafe-inline'/);
+	assert.match(csp, /script-src 'self'/);
+	assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
 	assert.doesNotMatch(csp, /unsafe-eval/);
 	assert.doesNotMatch(csp, /cdn\.jsdelivr|unpkg|googleapis\.com\/ajax/);
+	const pkg = read('package.json');
+	assert.match(pkg, /astro build && node scripts\/postbuild-csp\.mjs/);
+	assert.equal(existsSync(join(root, 'scripts/postbuild-csp.mjs')), true);
 });
