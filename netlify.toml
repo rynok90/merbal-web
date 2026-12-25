@@ -4,3 +4,6 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Security headers (CSP hashes, HSTS, XFO, nosniff) live in public/_headers
+# and are rewritten into dist/_headers by scripts/postbuild-csp.mjs.
