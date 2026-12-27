@@ -1,4 +1,6 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
+
 interface Props {
 	/** '' en la home (anclas locales); '/' en páginas internas. */
 	base?: '' | '/';
@@ -47,7 +49,10 @@ const home = base ? '/' : '#inicio';
 			<a href={`${base}#contacto`}>Contacto</a>
 			<a class="nav-cta mobile-show mag" href="/#contacto">Pedir demo</a>
 		</nav>
-		<a class="nav-cta mag" href="/#contacto">Pedir demo</a>
-		<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
+		<div class="hdr-actions">
+			<ThemeToggle />
+			<a class="nav-cta mag" href="/#contacto">Pedir demo</a>
+			<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
+		</div>
 	</div>
 </header>

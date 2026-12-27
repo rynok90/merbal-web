@@ -305,7 +305,12 @@
   const header = document.querySelector(".site-header");
   const dark = document.getElementById("seguridad-red");
   function headerTheme() {
-    if (!header || !dark) return;
+    if (!header) return;
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      header.classList.add("is-dark");
+      return;
+    }
+    if (!dark) return;
     const r = dark.getBoundingClientRect();
     const on = r.top < 48 && r.bottom > 48;
     header.classList.toggle("is-dark", on);

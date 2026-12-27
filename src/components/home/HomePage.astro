@@ -66,7 +66,10 @@ const indexed = SOLUTIONS.map((sol, index) => ({
 							<article class="sol-copy" id={`sol-${sol.id}`} data-id={sol.id} style={`--acc:var(--acc-${sol.id})`}>
 								<div class="sol-text">
 									{sol.logo && (
-										<img class="logo-anuve" src="/home/logos/anuve-lockup-vino.png" alt="Anuvé" decoding="async" loading="lazy" width="341" height="187" />
+										<>
+											<img class="logo-anuve logo-anuve-vino" src="/home/logos/anuve-lockup-vino.png" alt="Anuvé" decoding="async" loading="lazy" width="341" height="187" />
+											<img class="logo-anuve logo-anuve-claro" src="/home/logos/anuve-lockup-claro.png" alt="" decoding="async" loading="lazy" width="341" height="187" />
+										</>
 									)}
 									<p class="kicker mod-kicker">{sol.kicker}</p>
 									<h3>{sol.title}</h3>
