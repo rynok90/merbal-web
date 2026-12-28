@@ -82,10 +82,10 @@ void main() {
   gl_Position = vec4(clip, 0.0, 1.0);
 
   float dist = rad / max(1.0, u_maxR);
-  float lifeFade = alive * (1.0 - smoothstep(0.7, 1.0, age / max(0.001, a_life)));
+  float lifeFade = alive * (1.0 - smoothstep(0.78, 1.0, age / max(0.001, a_life)));
   float near = u_inward > 0.5 ? smoothstep(4.0, 14.0, rad) : 1.0;
   float far = 1.0 - smoothstep(0.82, 1.05, dist);
-  float density = u_inward > 0.5 ? mix(1.0, 0.78, dist) : mix(1.0, 0.62, smoothstep(0.22, 1.0, dist));
+  float density = u_inward > 0.5 ? mix(1.0, 0.9, dist) : mix(1.0, 0.84, smoothstep(0.22, 1.0, dist));
   v_alpha = lifeFade * near * far * density;
   v_along = along;
   v_side = a_corner.y;
@@ -108,7 +108,7 @@ uniform float u_inward;
 void main() {
   float across = exp(-v_side * v_side * 2.4);
   float head = smoothstep(0.0, 0.18, v_along) * (1.0 - smoothstep(0.86, 1.0, v_along) * 0.35);
-  float alpha = v_alpha * u_fade * across * head * (u_inward > 0.5 ? 0.6 : 0.78);
+  float alpha = v_alpha * u_fade * across * head * (u_inward > 0.5 ? 0.94 : 0.92);
   if (alpha < 0.012) discard;
   gl_FragColor = vec4(v_color, alpha);
 }
@@ -248,7 +248,7 @@ function resize(state) {
 function spawn(inward, maxR) {
 	const mobile = window.innerWidth <= 720;
 	const outward = mobile ? 1250 : 2500;
-	const count = inward ? Math.round(outward * 0.4) : outward;
+	const count = inward ? Math.round(outward * 0.7) : outward;
 	const parts = [];
 	for (let i = 0; i < count; i++) {
 		const hue = Math.random();
@@ -262,8 +262,8 @@ function spawn(inward, maxR) {
 				speed: -(radius / life),
 				delay: Math.random() * 0.08,
 				life,
-				width: 0.7 + Math.random() * 0.1,
-				len: 8 + Math.random() * 1,
+				width: 0.72 + Math.random() * 0.12,
+				len: 10 + Math.random() * 2,
 				hue,
 			});
 			continue;
@@ -397,9 +397,9 @@ function draw2d(state, parts, origin, time, maxR, inward, fade, dpr, span) {
 			const u = x - i;
 			rgb = stops[i].map((c, k) => Math.round(c + (stops[i + 1][k] - c) * u));
 		}
-		const lifeFade = 1 - Math.max(0, (age / p.life - 0.7) / 0.3);
-		const density = inward ? 0.7 - dist * 0.35 : 1 - Math.max(0, (dist - 0.12) / 0.78) * 0.72;
-		const alpha = Math.max(0, lifeFade * density * fade * (inward ? 0.7 : 0.72));
+		const lifeFade = 1 - Math.max(0, (age / p.life - 0.78) / 0.22);
+		const density = inward ? 0.92 - dist * 0.12 : 1 - Math.max(0, (dist - 0.12) / 0.78) * 0.28;
+		const alpha = Math.max(0, lifeFade * density * fade * (inward ? 0.94 : 0.9));
 		if (alpha < 0.02) continue;
 		ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
 		ctx.lineWidth = p.width;

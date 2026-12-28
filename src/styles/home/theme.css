@@ -79,9 +79,14 @@ html.theme-fade .nav a {
 		color: var(--tema-texto, #0E1116);
 	}
 	html.theme-anim .site-header {
-		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3db, #111315c7 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3, #111315 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
 		border-bottom-color: color-mix(in srgb, #0E11161F, #F4F2EE1F calc(var(--tema-p, 0) * 100%));
+		box-shadow: none;
 		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim .site-header .brand-mark {
+		background: color-mix(in srgb, #0E1116, #1A1D21 calc(var(--tema-p, 0) * 100%));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, transparent, #F4F2EE2E calc(var(--tema-p, 0) * 100%));
 	}
 	html.theme-anim .display,
 	html.theme-anim h1,
@@ -114,7 +119,7 @@ html.theme-fade .nav a {
 	}
 	html.theme-anim .btn-ghost {
 		color: var(--tema-texto, #0E1116);
-		border-color: var(--tema-texto, #0E1116);
+		border-color: color-mix(in srgb, #0E1116, #F4F2EE66 calc(var(--tema-p, 0) * 100%));
 	}
 	html.theme-anim .reel-hero .reel-dot.is-on {
 		background: var(--tema-texto, #0E1116);
@@ -125,6 +130,7 @@ html.theme-fade .nav a {
 	html.theme-anim,
 	html.theme-anim body,
 	html.theme-anim .site-header,
+	html.theme-anim .site-header .brand-mark,
 	html.theme-anim .display,
 	html.theme-anim h1,
 	html.theme-anim h2,
@@ -436,8 +442,14 @@ html[data-theme="dark"] .theme-toggle:focus-visible {
 		color: var(--tema-texto, #0E1116);
 	}
 	html.theme-anim[data-theme="dark"] .site-header {
-		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3db, #111315c7 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3, #111315 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		border-bottom-color: color-mix(in srgb, #0E11161F, #F4F2EE1F calc(var(--tema-p, 0) * 100%));
+		box-shadow: none;
 		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim[data-theme="dark"] .site-header .brand-mark {
+		background: color-mix(in srgb, #0E1116, #1A1D21 calc(var(--tema-p, 0) * 100%));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, transparent, #F4F2EE2E calc(var(--tema-p, 0) * 100%));
 	}
 	html.theme-anim[data-theme="dark"] h1,
 	html.theme-anim[data-theme="dark"] h2,
@@ -458,7 +470,8 @@ html[data-theme="dark"] .theme-toggle:focus-visible {
 	}
 	html.theme-anim[data-theme="dark"] .reel-view:not([data-tone="ink"]),
 	html.theme-anim[data-theme="dark"] .reel-arrow,
-	html.theme-anim[data-theme="dark"] .brand-card {
+	html.theme-anim[data-theme="dark"] .brand-card,
+	html.theme-anim[data-theme="dark"] .glass {
 		background: color-mix(in srgb, color-mix(in srgb, #F3F1EC, #1A1D21 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
 		border-color: color-mix(in srgb, #0E11161F, #F4F2EE2E calc(var(--tema-p, 0) * 100%));
 	}
@@ -468,7 +481,7 @@ html[data-theme="dark"] .theme-toggle:focus-visible {
 	}
 	html.theme-anim[data-theme="dark"] .btn-ghost {
 		color: var(--tema-texto, #0E1116);
-		border-color: var(--tema-texto, #0E1116);
+		border-color: color-mix(in srgb, #0E1116, #F4F2EE66 calc(var(--tema-p, 0) * 100%));
 		background: transparent;
 	}
 	/* Los tokens alimentan el texto que no está en la lista, como .cap.

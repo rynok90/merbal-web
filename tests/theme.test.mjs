@@ -74,6 +74,10 @@ test('dark theme tokens, Anuvé light logo, and particle overlay stay scoped', (
 	assert.match(css, /html\.theme-anim\[data-theme="dark"\] \.reel-hero \.reel-dot/);
 	assert.match(css, /html\.theme-anim h1/);
 	assert.match(css, /html\.theme-anim \.btn-ghost/);
+	assert.match(css, /html\.theme-anim \.site-header \{[\s\S]*box-shadow:\s*none/);
+	assert.match(css, /html\.theme-anim\[data-theme="dark"\] \.site-header \{[\s\S]*box-shadow:\s*none/);
+	assert.match(read('src/scripts/theme-toggle.js'), /view\.trackDark = fade/);
+	assert.match(read('src/scripts/theme-toggle.js'), /view\.trackDark = 1 - fade/);
 	assert.match(css, /html\.theme-anim \.btn,/);
 	assert.doesNotMatch(css, /\.theme-veil/);
 	assert.match(css, /@media \(max-width: 720px\) \{\s*html\[data-theme="dark"\] \.nav/);

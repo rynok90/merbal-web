@@ -200,6 +200,7 @@
 	}
 
 	function drawTrack(ctx, x, y, w, h, dark) {
+		const mix = Math.max(0, Math.min(1, dark));
 		const r = h / 2;
 		ctx.save();
 		ctx.beginPath();
@@ -210,7 +211,25 @@
 		ctx.arcTo(x, y, x + w, y, r);
 		ctx.closePath();
 		ctx.clip();
-		if (dark) {
+		if (mix < 1) {
+			const track = ctx.createLinearGradient(x, y, x + w, y);
+			track.addColorStop(0, '#E8E6E3');
+			track.addColorStop(1, '#FDF6EA');
+			ctx.fillStyle = track;
+			ctx.fillRect(x, y, w, h);
+			const inset = ctx.createRadialGradient(x + w * 0.18, y + h * 0.15, h * 0.1, x + w * 0.2, y, h * 0.9);
+			inset.addColorStop(0, 'rgba(138, 131, 122, 0.22)');
+			inset.addColorStop(1, 'rgba(138, 131, 122, 0)');
+			ctx.fillStyle = inset;
+			ctx.fillRect(x, y, w, h);
+			const lip = ctx.createLinearGradient(x, y + h * 0.55, x, y + h);
+			lip.addColorStop(0, 'rgba(255, 255, 255, 0)');
+			lip.addColorStop(1, 'rgba(255, 255, 255, 0.8)');
+			ctx.fillStyle = lip;
+			ctx.fillRect(x, y, w, h);
+		}
+		if (mix > 0) {
+			ctx.globalAlpha = mix;
 			ctx.fillStyle = '#0C0D10';
 			ctx.fillRect(x, y, w, h);
 			const inset = ctx.createLinearGradient(x, y, x, y + h * 0.28);
@@ -232,22 +251,7 @@
 				ctx.arc(x + sx * w, y + sy * h, 0.9, 0, Math.PI * 2);
 				ctx.fill();
 			}
-		} else {
-			const track = ctx.createLinearGradient(x, y, x + w, y);
-			track.addColorStop(0, '#E8E6E3');
-			track.addColorStop(1, '#FDF6EA');
-			ctx.fillStyle = track;
-			ctx.fillRect(x, y, w, h);
-			const inset = ctx.createRadialGradient(x + w * 0.18, y + h * 0.15, h * 0.1, x + w * 0.2, y, h * 0.9);
-			inset.addColorStop(0, 'rgba(138, 131, 122, 0.22)');
-			inset.addColorStop(1, 'rgba(138, 131, 122, 0)');
-			ctx.fillStyle = inset;
-			ctx.fillRect(x, y, w, h);
-			const lip = ctx.createLinearGradient(x, y + h * 0.55, x, y + h);
-			lip.addColorStop(0, 'rgba(255, 255, 255, 0)');
-			lip.addColorStop(1, 'rgba(255, 255, 255, 0.8)');
-			ctx.fillStyle = lip;
-			ctx.fillRect(x, y, w, h);
+			ctx.globalAlpha = 1;
 		}
 		ctx.restore();
 	}
@@ -342,8 +346,8 @@
 		ctx.clearRect(0, 0, w, h);
 		const trackW = w - PAD * 2;
 		const trackH = h - PAD * 2;
-		const darkTrack = state.trackDark;
-		drawTrack(ctx, PAD, PAD, trackW, trackH, darkTrack);
+		const trackMix = typeof state.trackDark === 'number' ? state.trackDark : state.trackDark ? 1 : 0;
+		drawTrack(ctx, PAD, PAD, trackW, trackH, trackMix);
 
 		const margin = trackH * 0.07;
 		const moonR = (trackH - margin * 2) / 2;
@@ -354,10 +358,10 @@
 		const sunX = right;
 		const cy = PAD + trackH / 2;
 
-		if (!darkTrack || state.sunAlpha > 0.01) {
-			if (!darkTrack) {
+		if (trackMix < 1 || state.sunAlpha > 0.01) {
+			if (trackMix < 1) {
 				const sh = ctx.createRadialGradient(moonX - moonR * 0.12, cy + moonR * 0.06, moonR * 0.7, moonX - moonR * 0.12, cy + moonR * 0.06, moonR * 1.25);
-				sh.addColorStop(0, 'rgba(94, 90, 85, 0.25)');
+				sh.addColorStop(0, `rgba(94, 90, 85, ${0.25 * (1 - trackMix)})`);
 				sh.addColorStop(1, 'rgba(94, 90, 85, 0)');
 				ctx.fillStyle = sh;
 				ctx.beginPath();
@@ -377,7 +381,7 @@
 		coronaPeak: 0,
 		amber: 0,
 		sunAlpha: storedDark() || isDark() ? 0 : 1,
-		trackDark: storedDark() || isDark(),
+		trackDark: storedDark() || isDark() ? 1 : 0,
 	};
 
 	const meta = document.querySelector('meta[name="theme-color"]');
@@ -500,7 +504,7 @@
 			view.coronaPeak = 0;
 			view.amber = 0;
 			view.sunAlpha = nextDark ? 0 : 1;
-			view.trackDark = nextDark;
+			view.trackDark = nextDark ? 1 : 0;
 			paint();
 			const start = performance.now();
 			await new Promise((resolve) => {
@@ -534,8 +538,8 @@
 					view.coronaPeak = elapsed < 900 ? span(elapsed, 450, 650) : 1 - span(elapsed, 900, 2400);
 					view.amber = span(elapsed, 250, 550);
 					view.sunAlpha = 1 - span(elapsed, 400, 550);
-					view.trackDark = elapsed >= 400;
 					const fade = easeFadeDark(span(elapsed, 100, 650));
+					view.trackDark = fade;
 					setVeil(fade > 0 && fade < 1 ? 0.35 * Math.sin(Math.PI * fade) : 0);
 					if (elapsed >= 100) {
 						if (!themed) {
@@ -564,8 +568,8 @@
 					view.eclipse = 1 - span(elapsed, 300, 850);
 					view.amber = elapsed < 400 ? 1 : 1 - span(elapsed, 400, 1000);
 					view.sunAlpha = span(elapsed, 0, 150);
-					view.trackDark = elapsed < 700;
 					const fade = easeFadeLight(span(elapsed, 250, 1450));
+					view.trackDark = 1 - fade;
 					setVeil(fade > 0 && fade < 1 ? 0.35 * Math.sin(Math.PI * fade) : 0);
 					if (!themed) {
 						themed = true;
@@ -582,7 +586,7 @@
 							burst = null;
 						}
 					}
-					if (burst) burst.frame(elapsed - 100, 1200, elapsed >= 850);
+					if (burst) burst.frame(elapsed - 100, 1200, elapsed >= 420);
 				}
 				paint();
 				if (elapsed < total) requestAnimationFrame(tick);
@@ -593,7 +597,7 @@
 					view.coronaPeak = 0;
 					view.amber = 0;
 					view.sunAlpha = nextDark ? 0 : 1;
-					view.trackDark = nextDark;
+					view.trackDark = nextDark ? 1 : 0;
 					setVeil(0);
 					setTheme(nextDark);
 					endAnim();
