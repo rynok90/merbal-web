@@ -11,8 +11,9 @@
 }
 
 .theme-toggle {
-	--toggle-w: 98px;
-	--toggle-h: 52px;
+	--toggle-w: 68px;
+	--toggle-h: 34px;
+	--toggle-pad: 12px;
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -25,16 +26,25 @@
 	background: transparent;
 	cursor: pointer;
 	flex: none;
+	overflow: visible;
 	vertical-align: middle;
 	-webkit-tap-highlight-color: transparent;
 }
 
 .theme-toggle-canvas {
 	display: block;
-	width: var(--toggle-w);
-	height: var(--toggle-h);
-	border-radius: 999px;
+	width: calc(var(--toggle-w) + var(--toggle-pad) * 2);
+	height: calc(var(--toggle-h) + var(--toggle-pad) * 2);
 	pointer-events: none;
+}
+
+.theme-veil {
+	position: fixed;
+	inset: 0;
+	z-index: 54;
+	pointer-events: none;
+	background: #5A5F80;
+	opacity: 0;
 }
 
 .theme-toggle:focus-visible {
@@ -63,7 +73,10 @@ html.theme-fade .reel-view,
 html.theme-fade .brand-card,
 html.theme-fade .btn-ghost,
 html.theme-fade .nav a {
-	transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+	transition:
+		background-color var(--theme-fade, 550ms) var(--theme-fade-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+		color var(--theme-fade, 550ms) var(--theme-fade-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+		border-color var(--theme-fade, 550ms) var(--theme-fade-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 
 .sol-copy .logo-anuve-claro,
@@ -72,12 +85,14 @@ html.theme-fade .nav a {
 
 @media (max-width: 720px) {
 	.theme-toggle {
-		--toggle-w: 82px;
-		--toggle-h: 44px;
-		min-width: 44px;
+		--toggle-w: 56px;
+		--toggle-h: 28px;
+		width: 56px;
+		height: 44px;
+		min-width: 56px;
 		min-height: 44px;
 	}
-	.hdr-actions { gap: 4px; }
+	.hdr-actions { gap: 12px; }
 	.site-header .wrap { grid-template-columns: auto 1fr auto; }
 }
 
@@ -339,6 +354,6 @@ html[data-theme="dark"] .theme-toggle:focus-visible {
 @media (prefers-reduced-motion: reduce) {
 	html.theme-fade,
 	html.theme-fade body {
-		transition: background-color 0.15s ease, color 0.15s ease;
+		transition: background-color 180ms ease, color 180ms ease;
 	}
 }

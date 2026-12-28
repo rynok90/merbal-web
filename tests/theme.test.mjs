@@ -40,8 +40,13 @@ test('theme toggle is an accessible switch labeled Modo oscuro', () => {
 	assert.match(script, /prefers-reduced-motion/);
 	assert.match(script, /merbal-tema/);
 	assert.match(script, /import\('\.\/eclipse-particles\.js'\)/);
-	assert.match(script, /nextDark \? 1480 : 400/);
+	assert.match(script, /luna-textura\.webp/);
+	assert.match(script, /NASA/);
+	assert.match(script, /DARK_MS = 2400/);
+	assert.match(script, /LIGHT_MS = 1600/);
 	assert.doesNotMatch(script, /three/i);
+	assert.equal(existsSync(join(root, 'public/home/toggle/luna-textura.webp')), true);
+	assert.equal(existsSync(join(root, 'public/home/toggle/luna-textura.png')), true);
 });
 
 test('dark theme tokens, Anuvé light logo, and particle overlay stay scoped', () => {
@@ -49,6 +54,10 @@ test('dark theme tokens, Anuvé light logo, and particle overlay stay scoped', (
 	const page = read('src/components/home/HomePage.astro');
 	const particles = read('src/scripts/eclipse-particles.js');
 
+	assert.match(css, /--toggle-w:\s*68px/);
+	assert.match(css, /--toggle-w:\s*56px/);
+	assert.match(css, /gap:\s*12px/);
+	assert.match(css, /--toggle-pad:\s*12px/);
 	assert.match(css, /html\[data-theme="dark"\]/);
 	assert.match(css, /--bone:\s*#111315/);
 	assert.match(css, /--ink:\s*#F4F2EE/);
