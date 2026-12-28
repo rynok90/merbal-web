@@ -67,6 +67,18 @@ test('dark theme tokens, Anuvé light logo, and particle overlay stay scoped', (
 	assert.match(css, /\.sol-copy \.logo-anuve-claro/);
 	assert.match(css, /pointer-events:\s*none/);
 	assert.match(css, /prefers-reduced-motion/);
+	assert.match(css, /--tema-p/);
+	assert.match(css, /--tema-velo/);
+	assert.match(css, /html\.theme-anim,\s*html\.theme-anim\[data-theme="dark"\] \{\s*--bone:/);
+	assert.match(css, /--muted:\s*var\(--tema-muted/);
+	assert.match(css, /html\.theme-anim\[data-theme="dark"\] \.reel-hero \.reel-dot/);
+	assert.match(css, /html\.theme-anim h1/);
+	assert.match(css, /html\.theme-anim \.btn-ghost/);
+	assert.match(css, /html\.theme-anim \.btn,/);
+	assert.doesNotMatch(css, /\.theme-veil/);
+	assert.match(css, /@media \(max-width: 720px\) \{\s*html\[data-theme="dark"\] \.nav/);
+	assert.match(read('src/scripts/theme-toggle.js'), /--tema-p/);
+	assert.match(read('src/scripts/theme-toggle.js'), /contrast\(muted, bg\) >= 3\.1/);
 	assert.doesNotMatch(css, /prefers-color-scheme/);
 	assert.match(page, /anuve-lockup-vino\.png/);
 	assert.match(page, /anuve-lockup-claro\.png/);

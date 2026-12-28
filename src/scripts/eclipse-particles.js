@@ -1,7 +1,7 @@
 /* Chispas finas y curvas del eclipse. Un solo contexto WebGL, reutilizado.
    El movimiento vive en el shader: la CPU solo actualiza el tiempo. */
 
-const SEGMENTS = 4;
+const SEGMENTS = 6;
 
 const VERT = `
 precision mediump float;
@@ -57,34 +57,41 @@ void main() {
   float age = u_time - a_delay;
   float alive = step(0.0, age) * (1.0 - step(a_life, age));
   float along = a_corner.x;
-  float back = (1.0 - along) * (a_len / max(36.0, abs(a_speed)));
-  float ang = a_angle + a_spin * max(0.0, age - back);
-  float rad = max(2.0, a_radius + a_speed * max(0.0, age - back));
+  float travel = max(0.0, age);
+  float uLife = clamp(travel / max(0.001, a_life), 0.0, 1.0);
+  float ease = u_inward > 0.5 ? uLife : 1.0 - pow(1.0 - uLife, 3.0);
+  float radNow = a_radius + a_speed * a_life * ease;
+  float speedNow = length(vec2(a_spin * max(8.0, radNow), a_speed * a_life * (u_inward > 0.5 ? 1.0 : 3.0 * pow(1.0 - uLife, 2.0))));
+  float back = (1.0 - along) * (a_len / max(28.0, speedNow));
+  float ageT = max(0.0, age - back);
+  float uT = clamp(ageT / max(0.001, a_life), 0.0, 1.0);
+  float easeT = u_inward > 0.5 ? uT : 1.0 - pow(1.0 - uT, 3.0);
+  float ang = a_angle + a_spin * ageT;
+  float rad = max(2.0, a_radius + a_speed * a_life * easeT);
   vec2 origin = u_origin * u_dpr;
   vec2 pos = origin + vec2(cos(ang), sin(ang)) * rad * u_dpr;
-  float ang2 = ang + a_spin * 0.01;
-  float rad2 = max(2.0, rad + a_speed * 0.01);
+  float ang2 = ang + a_spin * 0.012;
+  float rad2 = max(2.0, rad + a_speed * a_life * 0.02);
   vec2 pos2 = origin + vec2(cos(ang2), sin(ang2)) * rad2 * u_dpr;
   vec2 tangent = pos2 - pos;
   float len = length(tangent);
   vec2 n = len > 0.001 ? vec2(-tangent.y, tangent.x) / len : vec2(0.0, 1.0);
-  float taper = mix(0.15, 1.0, along);
+  float taper = mix(0.42, 1.0, along);
   vec2 p = pos + n * a_corner.y * a_width * u_dpr * taper;
   vec2 clip = vec2(p.x / u_res.x * 2.0 - 1.0, 1.0 - p.y / u_res.y * 2.0);
   gl_Position = vec4(clip, 0.0, 1.0);
 
   float dist = rad / max(1.0, u_maxR);
   float lifeFade = alive * (1.0 - smoothstep(0.7, 1.0, age / max(0.001, a_life)));
-  float near = u_inward > 0.5 ? smoothstep(6.0, 28.0, rad) : 1.0;
+  float near = u_inward > 0.5 ? smoothstep(4.0, 14.0, rad) : 1.0;
   float far = 1.0 - smoothstep(0.82, 1.05, dist);
-  float density = u_inward > 0.5 ? mix(1.0, 0.55, dist) : mix(1.0, 0.28, smoothstep(0.12, 0.9, dist));
+  float density = u_inward > 0.5 ? mix(1.0, 0.78, dist) : mix(1.0, 0.62, smoothstep(0.22, 1.0, dist));
   v_alpha = lifeFade * near * far * density;
   v_along = along;
   v_side = a_corner.y;
   if (u_inward > 0.5) v_color = lightPalette(a_hue, 1.0 - smoothstep(0.0, 0.22, dist));
   else {
-    float tone = clamp(u_time / max(0.001, u_span), 0.0, 1.0);
-    if (u_time < 0.3) tone = u_time / 0.3 * 0.18;
+    float tone = 0.62 * clamp((u_time - 0.08) / 0.5, 0.0, 1.0) + 0.38 * clamp((u_time - 0.58) / 1.15, 0.0, 1.0);
     v_color = darkPalette(tone);
   }
 }
@@ -101,7 +108,7 @@ uniform float u_inward;
 void main() {
   float across = exp(-v_side * v_side * 2.4);
   float head = smoothstep(0.0, 0.18, v_along) * (1.0 - smoothstep(0.86, 1.0, v_along) * 0.35);
-  float alpha = v_alpha * u_fade * across * head * (u_inward > 0.5 ? 0.78 : 0.78);
+  float alpha = v_alpha * u_fade * across * head * (u_inward > 0.5 ? 0.6 : 0.78);
   if (alpha < 0.012) discard;
   gl_FragColor = vec4(v_color, alpha);
 }
@@ -223,16 +230,18 @@ function ensureLayer() {
 
 function resize(state) {
 	const dpr = Math.min(window.devicePixelRatio || 1, 2);
-	const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-	const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+	const cssW = Math.max(window.innerWidth, document.documentElement.clientWidth);
+	const cssH = Math.max(window.innerHeight, document.documentElement.clientHeight);
+	const w = Math.max(1, Math.floor(cssW * dpr));
+	const h = Math.max(1, Math.floor(cssH * dpr));
 	if (state.canvas.width !== w || state.canvas.height !== h) {
 		state.canvas.width = w;
 		state.canvas.height = h;
 		/* Cambiar el tamaño del canvas reinicia el contexto WebGL. */
 		if (state.gl) setupGL(state);
 	}
-	state.canvas.style.width = `${window.innerWidth}px`;
-	state.canvas.style.height = `${window.innerHeight}px`;
+	state.canvas.style.width = `${cssW}px`;
+	state.canvas.style.height = `${cssH}px`;
 	return dpr;
 }
 
@@ -244,32 +253,32 @@ function spawn(inward, maxR) {
 	for (let i = 0; i < count; i++) {
 		const hue = Math.random();
 		if (inward) {
-			const radius = 28 + Math.pow(Math.random(), 0.85) * maxR * 0.72;
-			const life = 1.05 + Math.random() * 0.25;
+			const radius = 36 + Math.pow(Math.random(), 0.65) * maxR * 0.82;
+			const life = 1.05 + Math.random() * 0.2;
 			parts.push({
 				angle: Math.random() * Math.PI * 2,
 				radius,
-				spin: -(2.2 + Math.random() * 1.6),
-				speed: -(radius / (life * (0.7 + Math.random() * 0.25))),
-				delay: Math.random() * 0.16,
+				spin: -(3.4 + Math.random() * 1.5),
+				speed: -(radius / life),
+				delay: Math.random() * 0.08,
 				life,
-				width: 0.5 + Math.random() * 0.3,
-				len: 4 + Math.random() * 5,
+				width: 0.7 + Math.random() * 0.1,
+				len: 8 + Math.random() * 1,
 				hue,
 			});
 			continue;
 		}
-		const life = 1.35 + Math.random() * 0.45;
-		const pace = 0.38 + Math.pow(Math.random(), 0.72) * 0.7;
+		const life = 1.45 + Math.random() * 0.4;
+		const pace = 0.55 + Math.pow(Math.random(), 0.8) * 0.45;
 		parts.push({
 			angle: Math.random() * Math.PI * 2,
-			radius: 3 + Math.random() * 14,
-			spin: 3.2 + Math.random() * 2.2,
-			speed: (maxR * pace) / life,
-			delay: Math.pow(Math.random(), 1.5) * 0.22,
+			radius: 20 + Math.pow(Math.random(), 1.25) * maxR * 0.2,
+			spin: 4.6 + Math.random() * 2.0,
+			speed: (maxR * pace * 0.56) / life,
+			delay: Math.random() * 0.08,
 			life,
-			width: 0.6 + Math.random() * 0.4,
-			len: 5 + Math.random() * 7,
+			width: 0.6 + Math.random() * 0.25,
+			len: 9 + Math.random() * 3,
 			hue,
 		});
 	}
@@ -365,7 +374,9 @@ function draw2d(state, parts, origin, time, maxR, inward, fade, dpr, span) {
 	for (const p of parts) {
 		const age = time - p.delay;
 		if (age < 0 || age > p.life) continue;
-		const rad = Math.max(2, p.radius + p.speed * age);
+		const u = Math.max(0, Math.min(1, age / p.life));
+		const ease = inward ? u : 1 - Math.pow(1 - u, 3);
+		const rad = Math.max(2, p.radius + p.speed * p.life * ease);
 		const dist = rad / maxR;
 		if (dist > 1.05) continue;
 		let rgb;
@@ -380,8 +391,7 @@ function draw2d(state, parts, origin, time, maxR, inward, fade, dpr, span) {
 				[154, 107, 224],
 				[110, 120, 216],
 			];
-			let tone = Math.min(1, time / Math.max(0.001, span));
-			if (time < 0.3) tone = (time / 0.3) * 0.18;
+			const tone = Math.min(1, 0.62 * Math.min(1, Math.max(0, time - 0.08) / 0.5) + 0.38 * Math.min(1, Math.max(0, time - 0.58) / 1.15));
 			const x = tone * (stops.length - 1);
 			const i = Math.min(stops.length - 2, Math.floor(x));
 			const u = x - i;
@@ -395,10 +405,12 @@ function draw2d(state, parts, origin, time, maxR, inward, fade, dpr, span) {
 		ctx.lineWidth = p.width;
 		ctx.beginPath();
 		for (let s = 0; s <= SEGMENTS; s++) {
-			const back = (1 - s / SEGMENTS) * (p.len / Math.max(36, Math.abs(p.speed)));
+			const back = (1 - s / SEGMENTS) * (p.len / Math.max(36, Math.abs(p.speed) + Math.abs(p.spin) * rad));
 			const t = Math.max(0, age - back);
+			const ut = Math.max(0, Math.min(1, t / p.life));
+			const easeT = inward ? ut : 1 - Math.pow(1 - ut, 3);
 			const ang = p.angle + p.spin * t;
-			const r = Math.max(2, p.radius + p.speed * t);
+			const r = Math.max(2, p.radius + p.speed * p.life * easeT);
 			const x = origin.x + Math.cos(ang) * r;
 			const y = origin.y + Math.sin(ang) * r;
 			if (s === 0) ctx.moveTo(x, y);
@@ -432,7 +444,7 @@ export function createEclipseBurst({ origin, inward }) {
 			const span = durationMs / 1000;
 			const t = Math.min(1, elapsedMs / Math.max(1, durationMs));
 			const fadeIn = Math.min(1, elapsedMs / 70);
-			const fadeOut = t < 0.62 ? 1 : 1 - (t - 0.62) / 0.38;
+			const fadeOut = t < 0.78 ? 1 : 1 - (t - 0.78) / 0.22;
 			const fade = Math.max(0, fadeIn * fadeOut);
 			if (state.gl) {
 				const { gl, loc } = state;

@@ -38,15 +38,6 @@
 	pointer-events: none;
 }
 
-.theme-veil {
-	position: fixed;
-	inset: 0;
-	z-index: 54;
-	pointer-events: none;
-	background: #5A5F80;
-	opacity: 0;
-}
-
 .theme-toggle:focus-visible {
 	outline: 2px solid var(--blue);
 	outline-offset: 3px;
@@ -77,6 +68,83 @@ html.theme-fade .nav a {
 		background-color var(--theme-fade, 550ms) var(--theme-fade-ease, cubic-bezier(0.4, 0, 0.2, 1)),
 		color var(--theme-fade, 550ms) var(--theme-fade-ease, cubic-bezier(0.4, 0, 0.2, 1)),
 		border-color var(--theme-fade, 550ms) var(--theme-fade-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* Durante el fundido el tema visual lo marca --tema-p, no el salto de tokens.
+   El texto cambia de lado solo cuando el fondo ya cruzó el punto de contraste. */
+@supports (color: color-mix(in srgb, red, blue)) {
+	html.theme-anim,
+	html.theme-anim body {
+		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3, #111315 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim .site-header {
+		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3db, #111315c7 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		border-bottom-color: color-mix(in srgb, #0E11161F, #F4F2EE1F calc(var(--tema-p, 0) * 100%));
+		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim .display,
+	html.theme-anim h1,
+	html.theme-anim h2,
+	html.theme-anim h3,
+	html.theme-anim .brand,
+	html.theme-anim .nav a,
+	html.theme-anim .nav-dd-btn,
+	html.theme-anim .reel-arrow,
+	html.theme-anim .reel-hero .reel-dot {
+		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim .hero-copy .sub {
+		color: var(--tema-texto-2, #2A2926);
+	}
+	html.theme-anim .lede,
+	html.theme-anim .muted {
+		color: var(--tema-muted, #6A6762);
+	}
+	html.theme-anim .reel-view:not([data-tone="ink"]),
+	html.theme-anim .reel-arrow,
+	html.theme-anim .brand-card,
+	html.theme-anim .glass {
+		background: color-mix(in srgb, color-mix(in srgb, #F3F1EC, #1A1D21 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		border-color: color-mix(in srgb, #0E11161F, #F4F2EE1F calc(var(--tema-p, 0) * 100%));
+	}
+	html.theme-anim .reel-arrow,
+	html.theme-anim .brand-card {
+		background: color-mix(in srgb, color-mix(in srgb, #FFFFFF, #1A1D21 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+	}
+	html.theme-anim .btn-ghost {
+		color: var(--tema-texto, #0E1116);
+		border-color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim .reel-hero .reel-dot.is-on {
+		background: var(--tema-texto, #0E1116);
+		color: var(--tema-fondo-texto, #F7F6F3);
+		border-color: var(--tema-texto, #0E1116);
+	}
+	/* El progreso lo escribe el cuadro; una transición CSS encima retrasa el color y lo cruza por el gris del fondo. */
+	html.theme-anim,
+	html.theme-anim body,
+	html.theme-anim .site-header,
+	html.theme-anim .display,
+	html.theme-anim h1,
+	html.theme-anim h2,
+	html.theme-anim h3,
+	html.theme-anim .brand,
+	html.theme-anim .nav a,
+	html.theme-anim .nav-dd-btn,
+	html.theme-anim .lede,
+	html.theme-anim .hero-copy .sub,
+	html.theme-anim .muted,
+	html.theme-anim .btn-ghost,
+	html.theme-anim .btn,
+	html.theme-anim .btn-ghost,
+	html.theme-anim .reel-view,
+	html.theme-anim .reel-arrow,
+	html.theme-anim .reel-hero .reel-dot,
+	html.theme-anim .brand-card,
+	html.theme-anim .glass {
+		transition: none;
+	}
 }
 
 .sol-copy .logo-anuve-claro,
@@ -300,9 +368,11 @@ html[data-theme="dark"] .sol-copy .logo-anuve-claro,
 html[data-theme="dark"] .brand-card .logo-anuve-claro,
 html[data-theme="dark"] .logo-anuve-claro { display: block; }
 
-html[data-theme="dark"] .nav {
-	background: #111315fa;
-	border-bottom-color: #F4F2EE1F;
+@media (max-width: 720px) {
+	html[data-theme="dark"] .nav {
+		background: #111315fa;
+		border-bottom-color: #F4F2EE1F;
+	}
 }
 
 html[data-theme="dark"] .site-header.is-dark .nav.open {
@@ -355,5 +425,80 @@ html[data-theme="dark"] .theme-toggle:focus-visible {
 	html.theme-fade,
 	html.theme-fade body {
 		transition: background-color 180ms ease, color 180ms ease;
+	}
+}
+
+/* Gana a las reglas de html[data-theme="dark"] mientras dura el fundido de regreso. */
+@supports (color: color-mix(in srgb, red, blue)) {
+	html.theme-anim[data-theme="dark"],
+	html.theme-anim[data-theme="dark"] body {
+		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3, #111315 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim[data-theme="dark"] .site-header {
+		background: color-mix(in srgb, color-mix(in srgb, #F7F6F3db, #111315c7 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim[data-theme="dark"] h1,
+	html.theme-anim[data-theme="dark"] h2,
+	html.theme-anim[data-theme="dark"] h3,
+	html.theme-anim[data-theme="dark"] .display,
+	html.theme-anim[data-theme="dark"] .brand,
+	html.theme-anim[data-theme="dark"] .nav a,
+	html.theme-anim[data-theme="dark"] .nav-dd-btn,
+	html.theme-anim[data-theme="dark"] .reel-arrow {
+		color: var(--tema-texto, #0E1116);
+	}
+	html.theme-anim[data-theme="dark"] .hero-copy .sub {
+		color: var(--tema-texto-2, #2A2926);
+	}
+	html.theme-anim[data-theme="dark"] .lede,
+	html.theme-anim[data-theme="dark"] .muted {
+		color: var(--tema-muted, #6A6762);
+	}
+	html.theme-anim[data-theme="dark"] .reel-view:not([data-tone="ink"]),
+	html.theme-anim[data-theme="dark"] .reel-arrow,
+	html.theme-anim[data-theme="dark"] .brand-card {
+		background: color-mix(in srgb, color-mix(in srgb, #F3F1EC, #1A1D21 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		border-color: color-mix(in srgb, #0E11161F, #F4F2EE2E calc(var(--tema-p, 0) * 100%));
+	}
+	html.theme-anim[data-theme="dark"] .reel-arrow,
+	html.theme-anim[data-theme="dark"] .brand-card {
+		background: color-mix(in srgb, color-mix(in srgb, #FFFFFF, #1A1D21 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+	}
+	html.theme-anim[data-theme="dark"] .btn-ghost {
+		color: var(--tema-texto, #0E1116);
+		border-color: var(--tema-texto, #0E1116);
+		background: transparent;
+	}
+	/* Los tokens alimentan el texto que no está en la lista, como .cap.
+	   Van al final para ganar a html[data-theme="dark"]. */
+	html.theme-anim,
+	html.theme-anim[data-theme="dark"] {
+		--bone: color-mix(in srgb, color-mix(in srgb, #F7F6F3, #111315 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		--bone-2: color-mix(in srgb, color-mix(in srgb, #EFEDE8, #1A1D21 calc(var(--tema-p, 0) * 100%)), #5A5F80 calc(var(--tema-velo, 0) * 100%));
+		--bone-3: color-mix(in srgb, #E6E3DC, #24282D calc(var(--tema-p, 0) * 100%));
+		--ink: var(--tema-texto, #0E1116);
+		--ink-2: var(--tema-texto-2, #2A2926);
+		--muted: var(--tema-muted, #6A6762);
+		--line: color-mix(in srgb, #DDDAD3, #F4F2EE1F calc(var(--tema-p, 0) * 100%));
+		--on-dark: var(--tema-texto, #0E1116);
+		--on-dark-muted: var(--tema-muted, #6A6762);
+	}
+	html.theme-anim .cap,
+	html.theme-anim[data-theme="dark"] .cap,
+	html.theme-anim[data-theme="dark"] .reel-hero .reel-dot {
+		color: var(--tema-muted, #6A6762);
+		transition: none;
+	}
+	html.theme-anim[data-theme="dark"] .reel-hero .reel-dot {
+		color: var(--tema-texto, #0E1116);
+		border-color: color-mix(in srgb, #DDDAD3, #F4F2EE33 calc(var(--tema-p, 0) * 100%));
+	}
+	html.theme-anim .reel-hero .reel-dot.is-on,
+	html.theme-anim[data-theme="dark"] .reel-hero .reel-dot.is-on {
+		background: var(--tema-texto, #0E1116);
+		color: var(--tema-fondo-texto, #F7F6F3);
+		border-color: var(--tema-texto, #0E1116);
 	}
 }

@@ -303,25 +303,25 @@
 		if (amount <= 0.01) return;
 		const ring = (0.85 + 0.15 * peak) * amount;
 		const glowA = (0.3 + 0.2 * peak) * amount;
-		const glow = ctx.createRadialGradient(x, y, r * 0.92, x, y, r * (1 + 0.22 * 2.4));
+		const glow = ctx.createRadialGradient(x, y, r * 0.98, x, y, r * 1.32);
 		glow.addColorStop(0, 'rgba(243, 237, 226, 0)');
-		glow.addColorStop(0.35, `rgba(243, 237, 226, ${glowA})`);
+		glow.addColorStop(0.18, `rgba(243, 237, 226, ${glowA})`);
 		glow.addColorStop(1, 'rgba(243, 237, 226, 0)');
 		ctx.fillStyle = glow;
 		ctx.beginPath();
-		ctx.arc(x, y, r * 1.55, 0, Math.PI * 2);
+		ctx.arc(x, y, r * 1.32, 0, Math.PI * 2);
 		ctx.fill();
 
 		ctx.beginPath();
 		ctx.arc(x, y, r + 0.25, 0, Math.PI * 2);
 		ctx.strokeStyle = `rgba(255, 251, 242, ${ring})`;
-		ctx.lineWidth = 0.9;
+		ctx.lineWidth = 0.6;
 		ctx.stroke();
 	}
 
 	function fitCanvas(canvas) {
 		const rect = canvas.getBoundingClientRect();
-		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		const dpr = Math.max(2, Math.min(window.devicePixelRatio || 1, 2));
 		const w = Math.max(1, Math.round(rect.width * dpr));
 		const h = Math.max(1, Math.round(rect.height * dpr));
 		if (canvas.width !== w || canvas.height !== h) {
@@ -404,15 +404,69 @@
 
 	const particlesReady = import('./eclipse-particles.js').catch(() => null);
 
-	let veil = null;
+	let veilAmount = 0;
 	function setVeil(amount) {
-		if (!veil) {
-			veil = document.createElement('div');
-			veil.className = 'theme-veil';
-			veil.setAttribute('aria-hidden', 'true');
-			document.body.appendChild(veil);
-		}
-		veil.style.opacity = String(Math.max(0, Math.min(0.35, amount)));
+		veilAmount = Math.max(0, Math.min(0.35, amount));
+		root.style.setProperty('--tema-velo', veilAmount.toFixed(4));
+	}
+
+	function lin(c) {
+		return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+	}
+
+	function relLum(rgb) {
+		return 0.2126 * lin(rgb[0] / 255) + 0.7152 * lin(rgb[1] / 255) + 0.0722 * lin(rgb[2] / 255);
+	}
+
+	function contrast(a, b) {
+		const l1 = relLum(a);
+		const l2 = relLum(b);
+		const hi = Math.max(l1, l2);
+		const lo = Math.min(l1, l2);
+		return (hi + 0.05) / (lo + 0.05);
+	}
+
+	function veiledBg(p) {
+		const light = [0xf7, 0xf6, 0xf3];
+		const dark = [0x11, 0x13, 0x15];
+		const veil = [0x5a, 0x5f, 0x80];
+		return light.map((v, i) => {
+			const base = v + (dark[i] - v) * p;
+			return base + (veil[i] - base) * veilAmount;
+		});
+	}
+
+	function setProgress(p) {
+		const t = Math.max(0, Math.min(1, p));
+		root.style.setProperty('--tema-p', t.toFixed(4));
+		const bg = veiledBg(t);
+		const darkScore = Math.min(contrast([0x0e, 0x11, 0x16], bg), contrast([0x2a, 0x29, 0x26], bg));
+		const lightScore = Math.min(contrast([0xf4, 0xf2, 0xee], bg), contrast([0xd6, 0xd2, 0xcb], bg));
+		const lightText = lightScore >= darkScore;
+		/* El muted de reposo no llega a 3:1 sobre el gris medio del fundido.
+		   En ese tramo corto se usa el ink-2 del mismo lado, que sí contrasta. */
+		const muted = lightText ? [0xa8, 0xa4, 0x9c] : [0x6a, 0x67, 0x62];
+		const mutedSafe = contrast(muted, bg) >= 3.1 ? muted : lightText ? [0xd6, 0xd2, 0xcb] : [0x2a, 0x29, 0x26];
+		root.style.setProperty('--tema-texto', lightText ? '#F4F2EE' : '#0E1116');
+		root.style.setProperty('--tema-texto-2', lightText ? '#D6D2CB' : '#2A2926');
+		root.style.setProperty('--tema-muted', `#${mutedSafe.map((v) => v.toString(16).padStart(2, '0')).join('')}`);
+		root.style.setProperty('--tema-fondo-texto', lightText ? '#111315' : '#F7F6F3');
+	}
+
+	function beginAnim(p) {
+		root.classList.add('theme-anim');
+		setProgress(p);
+	}
+
+	function endAnim() {
+		root.classList.remove('theme-anim');
+		root.style.removeProperty('--tema-p');
+		root.style.removeProperty('--tema-texto');
+		root.style.removeProperty('--tema-texto-2');
+		root.style.removeProperty('--tema-muted');
+		root.style.removeProperty('--tema-fondo-texto');
+		root.style.removeProperty('--tema-velo');
+		veilAmount = 0;
 	}
 
 	function beginFade(ms, ease) {
@@ -436,7 +490,9 @@
 		busy = true;
 		const nextDark = !isDark();
 		if (reduced) {
-			beginFade(180, 'ease');
+			const from = nextDark ? 0 : 1;
+			const to = nextDark ? 1 : 0;
+			beginAnim(from);
 			setTheme(nextDark);
 			view.moon = nextDark ? 1 : 0;
 			view.eclipse = nextDark ? 1 : 0;
@@ -446,7 +502,17 @@
 			view.sunAlpha = nextDark ? 0 : 1;
 			view.trackDark = nextDark;
 			paint();
-			endFade(180);
+			const start = performance.now();
+			await new Promise((resolve) => {
+				const tick = (now) => {
+					const u = Math.min(1, (now - start) / 180);
+					setProgress(from + (to - from) * u);
+					if (u < 1) requestAnimationFrame(tick);
+					else resolve();
+				};
+				requestAnimationFrame(tick);
+			});
+			endAnim();
 			busy = false;
 			return;
 		}
@@ -471,11 +537,12 @@
 					view.trackDark = elapsed >= 400;
 					const fade = easeFadeDark(span(elapsed, 100, 650));
 					setVeil(fade > 0 && fade < 1 ? 0.35 * Math.sin(Math.PI * fade) : 0);
-					if (!themed && elapsed >= 100) {
-						themed = true;
-						beginFade(550, 'cubic-bezier(0.4, 0, 0.2, 1)');
-						setTheme(true);
-						endFade(550);
+					if (elapsed >= 100) {
+						if (!themed) {
+							themed = true;
+							beginAnim(0);
+						}
+						setProgress(fade);
 					}
 					if (mod && !burst && elapsed >= 400) {
 						try {
@@ -500,12 +567,11 @@
 					view.trackDark = elapsed < 700;
 					const fade = easeFadeLight(span(elapsed, 250, 1450));
 					setVeil(fade > 0 && fade < 1 ? 0.35 * Math.sin(Math.PI * fade) : 0);
-					if (!themed && elapsed >= 250) {
+					if (!themed) {
 						themed = true;
-						beginFade(1200, 'cubic-bezier(0.3, 0, 0.3, 1)');
-						setTheme(false);
-						endFade(1200);
+						beginAnim(1);
 					}
+					if (elapsed >= 250) setProgress(1 - fade);
 					if (mod && !burst && elapsed >= 100) {
 						try {
 							burst = mod.createEclipseBurst({
@@ -529,6 +595,8 @@
 					view.sunAlpha = nextDark ? 0 : 1;
 					view.trackDark = nextDark;
 					setVeil(0);
+					setTheme(nextDark);
+					endAnim();
 					paint();
 					if (burst) burst.stop();
 					resolve();
