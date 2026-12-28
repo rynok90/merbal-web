@@ -5,6 +5,7 @@ import Motion from '../components/Motion.astro';
 import Seo from '../components/Seo.astro';
 import type { JsonLdNode } from '../lib/seo';
 import '../styles/global.css';
+import '../styles/home/theme.css';
 
 interface Props {
 	title?: string;
@@ -24,8 +25,19 @@ const {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#060d18" />
 		<meta name="generator" content={Astro.generator} />
 		<Seo title={title} description={description} extraGraph={extraGraph} />
+		<script is:inline>
+			try {
+				if (localStorage.getItem('merbal-tema') === 'oscuro') {
+					document.documentElement.setAttribute('data-theme', 'dark');
+					document.documentElement.style.colorScheme = 'dark';
+					var themeMeta = document.querySelector('meta[name="theme-color"]');
+					if (themeMeta) themeMeta.setAttribute('content', '#111315');
+				}
+			} catch (e) {}
+		</script>
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/favicon-180.png" />
@@ -41,5 +53,6 @@ const {
 			<Footer />
 		</div>
 		<Motion />
+		<script src="../scripts/theme-toggle.js"></script>
 	</body>
 </html>
